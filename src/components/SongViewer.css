@@ -1,0 +1,124 @@
+.song-viewer-container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: var(--bg-secondary);
+  border-radius: var(--rounded-lg);
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 2rem;
+}
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.toolbar-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--bg-tertiary);
+  border-radius: var(--rounded-md);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.toolbar-btn:hover {
+  background: var(--accent-primary);
+}
+
+.btn-primary {
+  background: var(--accent-gradient);
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.song-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.song-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+
+.song-artist {
+  font-size: 1.25rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+  margin-bottom: 1rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background: rgba(139, 92, 246, 0.2);
+  color: var(--accent-primary);
+  border-radius: 99px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.song-content {
+  font-family: var(--font-mono);
+  line-height: var(--line-height-lyrics);
+  white-space: pre-wrap;
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+}
+
+/* 
+  The chord is placed above the text using absolute positioning, 
+  while the segment itself is relative. 
+*/
+.lyric-line {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+
+.lyric-segment {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+}
+
+.chord {
+  position: absolute;
+  top: -1.2em; /* Place above the lyric */
+  color: var(--chord-color);
+  font-weight: 700;
+  font-size: 1em;
+}
+
+.text {
+  /* Provide some minimal spacing if text is empty but chord exists */
+  min-width: 0.5em; 
+}
+
+@media (max-width: 600px) {
+  .song-viewer-container {
+    padding: 1rem;
+    margin: 1rem;
+  }
+  .toolbar {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
