@@ -1,41 +1,38 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { parseChords } from '../utils/chordParser';
 import './SongViewer.css';
-import { Settings, Play, Pause, ChevronUp, ChevronDown, Type } from 'lucide-react';
+import { Settings, Play, Pause, ChevronUp, ChevronDown, Type, Loader2, Eye, Music2, Gauge, Key } from 'lucide-react';
 
-const MOCK_SONG = {
-  title: "It Will Rain",
-  artist: "Bruno Mars",
-  key: "C",
-  content: `[C]If you ever leave me, baby
-Leave some morphological [Em]water at my door
-[C]Cause it would take a whole lot of medication
-To realize what we [Em]used to have, we don't have it anymore
-
-[F]There's no religion that could save me
-No matter how [Em]long my knees are on the floor (Ooh)
-[Dm]So keep in mind all the sacrifices I'm makin'
-[G]To keep you by my side
-[G]To keep you from walkin' out the door
-
-Chorus:
-Cause there'll be no [F]sunlight
-[G]If I lose [C]you, baby
-There'll be no [F]clear skies
-[G]If I lose [C]you, baby
-Just like the [F]clouds
-My [G]eyes will do the [E7]same, if you walk a[Am]way
-[Am]Everyday it will [Dm]rain
-[G]Rain, [C]ra-a-a-ain`
-};
-
-export default function SongViewer() {
+export default function SongViewer({ songId }) {
   const [fontSize, setFontSize] = useState(16);
   const [isPlaying, setIsPlaying] = useState(false);
   const [scrollSpeed, setScrollSpeed] = useState(3);
+  const [song, setSong] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const fetchedId = useRef(null);
   
-  // Parse the song lines
-  const parsedLines = parseChords(MOCK_SONG.content);
+  useEffect(() => {
+    const fetchSong = async () => {
+      try {
+        setIsLoading(true);
+        const response = await fetch(`http://localhost:8000/api/songs/${songId}`);
+        if (!response.ok) throw new Error('Song not found');
+        const data = await response.json();
+        setSong(data);
+      } catch (err) {
+        console.error('Error fetching song:', err);
+        setError(err.message);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    if (songId && fetchedId.current !== songId) {
+      fetchSong();
+      fetchedId.current = songId;
+    }
+  }, [songId]);
 
   useEffect(() => {
     let interval;
@@ -48,6 +45,26 @@ export default function SongViewer() {
     }
     return () => clearInterval(interval);
   }, [isPlaying, scrollSpeed]);
+
+  if (isLoading) {
+    return (
+      <div className="song-viewer-container glass-panel" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '400px' }}>
+        <Loader2 className="animate-spin" size={48} color="var(--accent-primary)" />
+      </div>
+    );
+  }
+
+  if (error || !song) {
+    return (
+      <div className="song-viewer-container glass-panel" style={{ textAlign: 'center', padding: '4rem' }}>
+        <h2 style={{ color: 'var(--accent-primary)' }}>Error</h2>
+        <p>{error || 'Song not found'}</p>
+      </div>
+    );
+  }
+
+  // Parse the song lines
+  const parsedLines = parseChords(song.content);
 
   return (
     <div className="song-viewer-container glass-panel">
@@ -81,10 +98,32 @@ export default function SongViewer() {
 
       {/* HEADER */}
       <div className="song-header">
-        <h1 className="song-title gradient-text">{MOCK_SONG.title}</h1>
-        <h2 className="song-artist">{MOCK_SONG.artist}</h2>
-        <div className="song-meta">
-          <span className="badge">Key: {MOCK_SONG.key}</span>
+        <h1 className="song-title gradient-text">{song.title}</h1>
+        <div className="song-meta-header">
+          <h2 className="song-artist">{Array.isArray(song.artist) ? song.artist.join(', ') : song.artist}</h2>
+          
+          <div className="song-badges">
+            {song.genre && (
+              <span className="meta-badge genre-badge">
+                <Music2 size={14} /> {song.genre}
+              </span>
+            )}
+            {song.original_key && (
+              <span className="meta-badge key-badge">
+                <Key size={14} /> Key: {song.original_key}
+              </span>
+            )}
+            {song.difficulty && (
+              <span className={`meta-badge difficulty-${song.difficulty.toLowerCase()}`}>
+                <Gauge size={14} /> {song.difficulty}
+              </span>
+            )}
+            {song.views !== undefined && (
+              <span className="views-badge-large">
+                <Eye size={18} /> {song.views} views
+              </span>
+            )}
+          </div>
         </div>
       </div>
 

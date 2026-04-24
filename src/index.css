@@ -79,3 +79,33 @@ button {
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
+
+/* Global Metadata Styles */
+.meta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.75rem;
+  background: var(--bg-tertiary);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.difficulty-beginner { color: #4ade80; border-color: rgba(74, 222, 128, 0.2); }
+.difficulty-intermediate { color: #fbbf24; border-color: rgba(251, 191, 36, 0.2); }
+.difficulty-advanced { color: #f87171; border-color: rgba(248, 113, 113, 0.2); }
+
+.genre-badge {
+  color: var(--accent-primary);
+  background: rgba(139, 92, 246, 0.1);
+  border-color: rgba(139, 92, 246, 0.2);
+}
+
+.key-badge {
+  color: var(--accent-secondary);
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.2);
+}

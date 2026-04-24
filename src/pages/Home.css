@@ -126,14 +126,40 @@
   width: 2rem;
 }
 
-.key-badge {
-  font-weight: 700;
-  font-size: 0.85rem;
-  color: var(--chord-color);
-  background: rgba(244, 114, 182, 0.1);
-  padding: 0.25rem 0.5rem;
-  border-radius: 4px;
+.views-count {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
 }
+
+.song-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.views-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
 
 @media (max-width: 900px) {
   .home-content {
