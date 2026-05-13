@@ -53,15 +53,24 @@
   background: var(--bg-tertiary);
   padding: 0.25rem;
   border-radius: var(--rounded-md);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .tab-btn {
   flex: 1;
-  padding: 0.5rem 0;
+  min-width: 70px;
+  padding: 0.5rem 1rem;
   font-size: 0.9rem;
   border-radius: var(--rounded-md);
   color: var(--text-secondary);
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .tab-btn.active {
@@ -83,7 +92,53 @@
 .song-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.song-grid .song-card {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.5rem;
   gap: 1rem;
+}
+
+.song-grid .song-icon {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(139, 92, 246, 0.05));
+  width: 48px;
+  height: 48px;
+  border-radius: var(--rounded-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(139, 92, 246, 0.1);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.song-grid .song-icon svg {
+  color: var(--accent-primary) !important;
+}
+
+.song-grid .song-info {
+  margin: 0;
+  width: 100%;
+}
+
+.song-grid .song-info h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.25rem;
+}
+
+.song-grid .song-meta {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.song-grid .card-badges {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  width: 100%;
 }
 
 .song-card {

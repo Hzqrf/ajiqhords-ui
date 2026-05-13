@@ -42,6 +42,11 @@
   color: var(--text-primary);
 }
 
+.search-bar-container {
+  position: relative;
+  flex-shrink: 0;
+}
+
 .search-bar {
   display: flex;
   align-items: center;
@@ -49,6 +54,12 @@
   padding: 0.5rem 1rem;
   border-radius: 99px;
   border: 1px solid rgba(255,255,255,0.1);
+  transition: var(--transition);
+}
+
+.search-bar:focus-within {
+  border-color: var(--accent-primary);
+  background: rgba(0,0,0,0.4);
 }
 
 .search-input {
@@ -56,8 +67,71 @@
   border: none;
   color: var(--text-primary);
   outline: none;
-  width: 200px;
+  width: 250px;
   font-family: inherit;
+}
+
+.search-dropdown {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  right: 0;
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px);
+  border-radius: var(--rounded-lg);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  overflow: hidden;
+  z-index: 1000;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.search-result-item {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  transition: var(--transition);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.search-result-item:last-child {
+  border-bottom: none;
+}
+
+.search-result-item:hover {
+  background: rgba(139, 92, 246, 0.1);
+}
+
+.result-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.result-title {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+.result-artist {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.no-results-message {
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .main-content {
@@ -88,17 +162,31 @@
   }
 
   .main-nav {
-    flex-wrap: wrap;
-    justify-content: center;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
     gap: 1rem;
     width: 100%;
-    order: 3; /* Move below search */
-    margin-top: 1rem;
+    order: 2; /* Move above search */
+    margin-top: 0.5rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.5rem;
+    scrollbar-width: none; /* Hide scrollbar for cleaner look */
+  }
+  
+  .main-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .search-bar-container {
+    width: 100%;
+    max-width: 400px;
+    order: 3; /* Move below tabs */
+    margin-top: 0.5rem;
   }
 
   .search-bar {
     width: 100%;
-    max-width: 400px;
   }
   
   .search-input {

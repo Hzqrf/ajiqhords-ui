@@ -96,7 +96,7 @@ export default function Home() {
               </div>
             ) : topSongs.length > 0 ? (
               topSongs.map((song, idx) => (
-                <Link to={`/song/${song.id}`} key={song.id} className="song-card glass-panel">
+                <Link to={`/song/${song.slug}`} key={song.id} className="song-card glass-panel">
                   <span className="rank">#{idx + 1}</span>
                   <div className="song-info">
                     <h3>{song.title}</h3>
@@ -122,7 +122,7 @@ export default function Home() {
           </div>
           <div className="song-grid">
             {songs.map(song => (
-              <Link to={`/song/${song.id}`} key={song.id} className="song-card glass-panel">
+              <Link to={`/song/${song.slug}`} key={song.id} className="song-card glass-panel">
                 <div className="song-icon">
                   <Music size={24} color="var(--text-secondary)" />
                 </div>

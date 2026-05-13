@@ -3,20 +3,20 @@ import { parseChords } from '../utils/chordParser';
 import './SongViewer.css';
 import { Settings, Play, Pause, ChevronUp, ChevronDown, Type, Loader2, Eye, Music2, Gauge, Key } from 'lucide-react';
 
-export default function SongViewer({ songId }) {
+export default function SongViewer({ songSlug }) {
   const [fontSize, setFontSize] = useState(16);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [scrollSpeed, setScrollSpeed] = useState(3);
+  const [scrollSpeed, setScrollSpeed] = useState(8);
   const [song, setSong] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
-  const fetchedId = useRef(null);
+  const fetchedSlug = useRef(null);
   
   useEffect(() => {
     const fetchSong = async () => {
       try {
         setIsLoading(true);
-        const response = await fetch(`http://localhost:8000/api/songs/${songId}`);
+        const response = await fetch(`http://localhost:8000/api/songs/${songSlug}`);
         if (!response.ok) throw new Error('Song not found');
         const data = await response.json();
         setSong(data);
@@ -28,17 +28,17 @@ export default function SongViewer({ songId }) {
       }
     };
 
-    if (songId && fetchedId.current !== songId) {
+    if (songSlug && fetchedSlug.current !== songSlug) {
       fetchSong();
-      fetchedId.current = songId;
+      fetchedSlug.current = songSlug;
     }
-  }, [songId]);
+  }, [songSlug]);
 
   useEffect(() => {
     let interval;
     if (isPlaying) {
-      // mapping speed 1-5 to interval ms (lower is faster)
-      const speedMap = { 1: 100, 2: 70, 3: 50, 4: 30, 5: 15 };
+      // mapping speed 1-10 to interval ms (lower is faster)
+      const speedMap = { 1: 600, 2: 450, 3: 300, 4: 200, 5: 150, 6: 100, 7: 70, 8: 50, 9: 30, 10: 15 };
       interval = setInterval(() => {
         window.scrollBy(0, 1);
       }, speedMap[scrollSpeed]);
@@ -85,7 +85,7 @@ export default function SongViewer({ songId }) {
             <ChevronDown size={14} />
           </button>
           <span className="toolbar-text" style={{ minWidth: '60px', textAlign: 'center' }}>Spd: {scrollSpeed}</span>
-          <button className="toolbar-btn" onClick={() => setScrollSpeed(s => Math.min(5, s + 1))} disabled={scrollSpeed === 5} style={{ opacity: scrollSpeed === 5 ? 0.5 : 1 }}>
+          <button className="toolbar-btn" onClick={() => setScrollSpeed(s => Math.min(10, s + 1))} disabled={scrollSpeed === 10} style={{ opacity: scrollSpeed === 10 ? 0.5 : 1 }}>
             <ChevronUp size={14} />
           </button>
 

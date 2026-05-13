@@ -117,26 +117,28 @@
 .lyric-line {
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-end;
   margin-bottom: 0.5rem;
+  row-gap: 1em;
 }
 
 .lyric-segment {
-  position: relative;
   display: inline-flex;
   flex-direction: column;
+  justify-content: flex-end;
 }
 
 .chord {
-  position: absolute;
-  top: -1.2em; /* Place above the lyric */
   color: var(--chord-color);
   font-weight: 700;
   font-size: 1em;
+  line-height: 1.2;
 }
 
 .text {
   /* Provide some minimal spacing if text is empty but chord exists */
-  min-width: 0.5em; 
+  min-width: 0.5em;
+  white-space: pre-wrap;
 }
 
 @media (max-width: 600px) {
@@ -147,5 +149,10 @@
   .toolbar {
     flex-direction: column;
     gap: 1rem;
+  }
+  .toolbar-group {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
   }
 }

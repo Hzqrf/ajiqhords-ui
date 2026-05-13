@@ -2,9 +2,10 @@ import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import SongViewer from '../components/SongViewer';
+import CommentSection from '../components/CommentSection';
 
 export default function Song() {
-  const { id } = useParams();
+  const { slug } = useParams();
 
   // In a real app we'd fetch song data by ID here. 
   // For now, SongViewer loads MOCK_SONG by default.
@@ -23,7 +24,10 @@ export default function Song() {
           <ArrowLeft size={16} /> Back to Chords
         </Link>
       </div>
-      <SongViewer songId={id} />
+      <SongViewer songSlug={slug} />
+      <div style={{ marginTop: '2rem' }}>
+        <CommentSection songId={slug} />
+      </div>
     </div>
   );
 }

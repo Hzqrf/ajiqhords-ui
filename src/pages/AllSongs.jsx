@@ -82,7 +82,7 @@ export default function AllSongs() {
       <div className="songs-grid">
         {filteredSongs.length > 0 ? (
           filteredSongs.map(song => (
-            <Link to={`/song/${song.id}`} key={song.id} className="song-card glass-panel">
+            <Link to={`/song/${song.slug}`} key={song.id} className="song-card glass-panel">
               <div className="song-icon">
                 <Music size={24} color="var(--text-secondary)" />
               </div>
